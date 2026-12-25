@@ -1,4 +1,4 @@
-KLIMA1 9 MEUCIQCzurPbl5WE4RnZbbfGCSeXjDyWW5yWz01TjsJqGbwHCAIgEDJZojAG0q5VE/WcEdNc0A6cICN+vGjFinOvMT5wnl8=
+KLIMA1 10 MEUCIGAwyDv1jVyVHYJ0o2h2W0PDZg8kF3kSxZEm8bkcvC/8AiEAws9xu1rCvLY8CGtLX0LyFXGTet/h65AObIpDFj7fBM4=
 <!DOCTYPE html>
 <html lang="hr"><head><meta charset="utf-8">
 <title>Dijagnostika klima uređaja</title>
@@ -110,8 +110,18 @@ nav a[aria-current]{color:var(--act)}nav a[aria-current] svg{background:var(--ac
 #vod .step{padding:9px 11px}.kor{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;font-size:13.5px}.kor .l{min-height:44px;margin:-9px 0;padding:0 0 0 12px;font-size:14px;flex:none}
 #vod .step>.big{font-size:17px;line-height:1.25;margin:3px 0 6px}#vod dl{margin:6px 0;padding:6px 10px;gap:2px 8px;font-size:15px;line-height:1.35}
 .kr{color:var(--bad);font-weight:700;font-size:14px;line-height:1.3;margin:3px 0 0}
-.w:has(.step.dalje)>.ser,.w:has(.step.dalje)>.cip{display:none}.w:has(.step.dalje) #vod{margin-top:10px}
-.tri{position:sticky;top:48px;bottom:calc(60px + env(safe-area-inset-bottom));z-index:3;background:var(--bg);margin:2px -5px 0;padding:6px 5px}.tri button{min-height:56px}
+.w:has(.step.dalje)>.ser{display:none}.w:has(.step.dalje) #vod{margin-top:10px}
+body:has(.hero.uz) header{display:none}
+.hero.uz{position:sticky;top:0;z-index:4;padding:3px 0 5px}.uz .kod{font-size:17px;padding:5px 8px}.uz small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.uz small b{border-radius:5px;padding:0 5px;color:#0a1424}.zb{background:#ffb3b3}.zw{background:#ffd48a}.zo{background:#9be8b8}
+.ser{margin:5px 0}.ser:empty{display:none}.ser .sel select{height:44px;padding-top:16px}.ser .sel span{top:3px;font-size:12px}
+#vod,.w:has(.step.dalje) #vod{margin-top:6px}#vod .step{padding:7px 10px;border-width:1.5px;margin:0}
+#vod .step>.big{font-size:16.5px;line-height:1.22;margin:1px 0 2px}#vod .step>p{margin:2px 0;line-height:1.3;font-size:15px}#vod .step>.kor{font-size:13px}.gd{color:var(--mut)}#vod .step>.kr{font-size:14px}
+#vod .step>.src{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;margin-top:5px}
+.tri{position:sticky;bottom:calc(52px + env(safe-area-inset-bottom));z-index:3;background:var(--bg);margin:2px -4px 0;padding:4px}.tri button{min-height:50px}
+.kako{border-radius:10px;padding:5px 10px;margin:5px 0;font-size:14.5px;line-height:1.3}.kako .m{font-size:12.5px}.kako ol{margin:1px 0 0;padding-left:18px}.kako li{margin:1px 0}
+.mje{display:flex;gap:8px;margin:5px 0}.mje input{min-height:44px;padding:6px 12px;border-radius:12px;flex:1}.mje button{min-height:44px;padding:4px 12px;color:var(--act)}
+.stani{font-size:14px}
 </style></head><body>
 <header><div class="w"><b>Klima dijagnostika</b><button id="tema" aria-label="Promijeni svijetlu ili tamnu temu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></div></header>
 <main id="app"></main>
@@ -222,22 +232,23 @@ znacenja(){const v=inac(S.marka,S.vk);if(!v.length)return V.trazi();
 rezultat(){const x=cilj(),m=M();if(!x||!m)return V.trazi();const g=S.gid?x:null,sve=postupci(x);
  const st=S.sirok?'sirok':S.upoz?'nije':g?g.status:m.status,opasno=!g&&x.simptom==='osigurac';
  const nt=DB.ntc.filter(n=>n.skup===m.skup),fav=cit('fav',[]).some(f=>f.k===kljuc());
- const vrh=(k,t)=>`<div class="hero uz"><div class="w"><button class="np" data-a="idi" data-v="greska" aria-label="Druga greška">‹</button>${k?`<b class="kod">${esc(k)}</b>`:''}<div><small>${esc(nazivM())}</small><p class="big">${esc(t)}</p></div></div></div><div class="w">`;let h='',opis='';
- if(g){const v=VR[g.vrsta]||VR.kvar,r=RAD[g.rad]||RAD.nije;
-  h+=vrh(g.kod,g.znacenje)+`<div class="cip"><b class="${v[0]}">${v[1]}</b><b class="${r[0]}">${r[1]}</b></div>${S.sirok?serije(g):upoz()}`;
-  opis=`<p>${esc(g.objasnjenje)} ${esc(g.radOpis)} <span class="m">(${esc(g.en)})</span></p>${g.uvjet?`<p><b>Kada se javlja:</b> ${esc(g.uvjet)}</p>`:''}${g.alt.length?`<p class="m">Isto što i: ${esc(g.alt.slice(0,5).join(', '))}</p>`:''}`}
- else{h+=vrh('',x.naslov)+`${S.sirok?serije(x):upoz()}${opasno?STOP:`<div class="cip"><b class="warn">${RAD.nije[1]}</b></div>`}`;opis=x.napomena?`<p>${esc(x.napomena)}</p>`:''}
+ const zn1=g?(g.rad==='ne'?'<b class="zb">✕ Ne smije raditi</b> ':g.rad==='da'?'<b class="zo">✓ Smije raditi</b> ':'')+(g.vrsta==='zaštita'?'<b class="zw">! Zaštita</b> ':g.vrsta==='normalno stanje'?'<b class="zo">✓ Normalno</b> ':''):'';
+ const vrh=(k,t)=>`<div class="hero uz"><div class="w"><button class="np" data-a="idi" data-v="greska" aria-label="Druga greška">‹</button>${k?`<b class="kod">${esc(k)}</b>`:''}<div><p class="big">${esc(t)}</p><small>${zn1}${S.sirok?esc(S.marka+', upute za '+imeS(x.skup)):esc(nazivM())}</small></div></div></div><div class="w">`;let h='',opis='';
+ if(g){const r=RAD[g.rad]||RAD.nije;
+  h+=vrh(g.kod,g.znacenje)+(S.sirok?serije(g):upoz());
+  opis=`<p>${esc(g.objasnjenje)} ${esc(g.radOpis)}${g.rad==='da'||g.rad==='ne'?'':` <b>${r[1].slice(2)} u priručniku.</b>`} <span class="m">(${esc(g.en)})</span></p>${g.uvjet?`<p><b>Kada se javlja:</b> ${esc(g.uvjet)}</p>`:''}${g.alt.length?`<p class="m">Isto što i: ${esc(g.alt.slice(0,5).join(', '))}</p>`:''}`}
+ else{h+=vrh('',x.naslov)+`${S.sirok?serije(x):upoz()}${opasno?STOP:''}`;opis=x.napomena?`<p>${esc(x.napomena)}</p>`:''}
  const nv=g&&g.vrsta==='normalno stanje'&&!sve.length;
  if(nv)h+=opis;
  if(!nv){
  if(sve.length){const al=jed(sve.flatMap(s=>s.alat.split(/, | ili /)).map(a=>a.trim()).filter(a=>a&&!/^(nije |bez napona|vizualni|sluh|ruka)/i.test(a)).map(a=>a[0].toUpperCase()+a.slice(1)));
-  h+=`<div id="vod">${vodic()}</div>${opis}${al.length?`<p class="m"><b>Pripremi alat:</b> ${esc(al.join(', '))}</p>`:''}
+  h+=`<div id="vod">${vodic()}</div><details><summary>${g?'O grešci':'O simptomu'}, alat i sigurnost</summary>${opis}${al.length?`<p><b>Alat:</b> ${esc(al.join(', '))}</p>`:''}${jed(sve.flatMap(puna)).map(u=>`<p>✕ ${esc(u)}</p>`).join('')}</details>
   <details><summary>Svi koraci odjednom (${sve.length})</summary><ol class="svi">${sve.map(s=>`<li><b>${esc(s.sto)}</b><br><span class="m">${esc(s.gdje)} · ${esc(s.alat)}</span><br>Traži: ${esc(s.ocekivano)}<br>Ako nije tako: ${esc(s.ne||'prijeđi na sljedeći korak.')}</li>`).join('')}</ol></details>`}
  else h+=opis+box('warn','! '+NIJE,'Priručnik navodi značenje, ali ne i postupak provjere.');
  const dj=g?g.dijelovi:jed(sve.map(s=>s.dio).filter(Boolean));
  h+=`<details${sve.length?'':' open'}><summary>Mogući uzroci i dijelovi</summary>${g&&g.uzroci.length?`<p><b>Uzroci, redom iz priručnika</b></p><ol>${g.uzroci.map(u=>`<li>${esc(u)}</li>`).join('')}</ol>`:''}${dj.length?`<p><b>Dijelovi koji se provjeravaju ili mijenjaju</b></p><ul>${dj.map(u=>`<li>${esc(u)}</li>`).join('')}</ul>`:g&&g.uzroci.length?'':`<p>${NIJE}.</p>`}${g?`<p><b>Brisanje greške:</b> ${esc(g.reset||NIJE)}</p>`:''}</details>`}
  if(nt.length)h+=`<details id="ntc"><summary>Otpor osjetnika po temperaturi (NTC)</summary>${nt.map(n=>`<h3>${esc(n.naziv)}</h3><p class="m">${esc(n.za)}</p><table><thead><tr><th>Temperatura</th><th>Otpor</th></tr></thead><tbody>${n.redovi.map(r=>`<tr><td>${r[0]} °C</td><td>${String(r[1]).replace('.',',')} kΩ</td></tr>`).join('')}</tbody></table><p class="src">${vezaI(n.izvor.dok,n.izvor.str)}</p>`).join('')}</details>`;
- if(!opasno)h+=`<p class="stani"><b>✕ Odmah stani</b> ako osjetiš miris paljevine, vidiš dim ili iskrenje ili osigurač ponovno izbaci. Isključi napajanje i ne uključuj ga dok ne ukloniš uzrok.</p>`;
+ if(!opasno)h+=`<p class="stani"><b>✕ Dim, iskrenje, miris paljevine ili osigurač opet izbacuje:</b> isključi napajanje i ne uključuj dok ne ukloniš uzrok.</p>`;
  return h+izvorBlok(x,st)+(g?`<div class="stupci">${kodSel('gs','Prebaci na drugi kod',S.sirok?'k:'+S.vk:'g:'+g.id,'',S.sirok?S.marka:'')}</div>`:'')+`<div class="act np"><button data-a="fav">${fav?'Makni iz favorita':'Dodaj u favorite'}</button><button class="g" data-a="idi" data-v="nalog">Radni nalog</button></div></div>`},
 nalog(){const n=S.nalog;return glava('<h1>Radni nalog</h1>')+`${n.greska?`<div class="box soft"><b>${esc(n.greska.model)}</b><span>${esc(n.greska.kod)}: ${esc(n.greska.znac)}</span></div>`:'<p>Nalog je prazan. Odaberi model i grešku, a odrađeni koraci upisat će se sami.</p>'}
  <h2>Odrađeni koraci</h2>${n.koraci.length?`<ul class="done">${n.koraci.map(k=>`<li><b>${esc(k.o)}</b> ${esc(k.t)}${k.v?`<br>Izmjereno: <b>${esc(k.v)}</b>`:''}<br><span class="m">Očekivano: ${esc(k.e)}</span></li>`).join('')}</ul>`:'<p class="m">Još nema odrađenih koraka.</p>'}
@@ -252,7 +263,7 @@ pokrivenost(){const by={};DB.modeli.forEach(m=>(by[m.marka]??=[]).push(m));
  <h2>Što nedostaje</h2>${DB.neobradeno.filter(n=>n.treba).map(n=>`<h3>${esc(n.marka)}</h3><p>${esc(n.razlog)}</p><p><b>Treba mi PDF:</b> ${esc(n.treba)}</p><p class="m">${esc(n.oznake.join(', '))}</p>`).join('')}<h3>Marke koje još nisu obrađene</h3><p>${esc(DB.neobradeno.filter(n=>!n.treba).map(n=>n.marka).join(', '))}</p></div>`}};
 function serije(x){const g=!!x.kod,a=g?inac(S.marka,S.vk):DB.simptomi.filter(s=>s.marka===S.marka&&s.simptom===x.simptom),z=g?a.filter(y=>zn(y)===zn(x)):a,id=y=>g?y.id:String(DB.simptomi.indexOf(y));
  const u=jed(z.map(y=>y.skup)).length,o=g&&z.length<a.length;
- return `<div class="ser">${z.length>1?sel('ser',u>1&&g&&!o?`Upute za seriju (isti kod u još ${u-1})`:'! Upute za seriju, model nije odabran',z.map(y=>[id(y),imeS(y.skup)+(z.filter(q=>q.skup===y.skup).length>1&&y.uvjet?' · '+kratko(y.uvjet):'')]),id(x)):`<p class="m">! Model nije odabran. Upute su za: <b>${esc(imeS(x.skup))}</b></p>`}${o?'<button class="l" data-a="druga">! U nekim serijama znači nešto drugo ›</button>':''}</div>`}
+ return `<div class="ser">${z.length>1?sel('ser',u>1&&g&&!o?`Serija (isti kod u još ${u-1})`:'! Serija, model nije odabran',z.map(y=>[id(y),imeS(y.skup)+(z.filter(q=>q.skup===y.skup).length>1&&y.uvjet?' · '+kratko(y.uvjet):'')]),id(x)):''}${o?'<button class="l" data-a="druga">! U nekim serijama znači nešto drugo ›</button>':''}</div>`}
 function izvorBlok(x,st){const d=x.izvor.dok,ko=new Set(postupci(x).map(s=>s.dok+'|'+s.str));ko.delete(d+'|'+x.izvor.str);
  return `<details class="izv"><summary>Izvor: ${esc(D(d).naziv)}${/\d/.test(x.izvor.str)?', str. '+esc(x.izvor.str):''}</summary><p><b>${STAT[st]}</b></p><p>${vezaI(d,x.izvor.str)}</p>${ko.size?`<p class="src">Postupci: ${[...ko].map(k=>k.split('|')).map(([a,s])=>a===d?`<a href="${esc(pdf(a,s))}" target="_blank" rel="noopener">${/\d/.test(s)?'str. '+esc(s):'web-stranica'}</a>`:vezaI(a,s)).join(', ')}</p>`:''}${D(d).napomena?`<p class="src">${esc(D(d).napomena)}</p>`:''}<p class="src">Poveznica otvara cijeli dokument i treba internet.</p></details>`}
 function rezultati(t=S.q.trim()){if(!t)return '';
@@ -288,44 +299,46 @@ function kodovi(){const G=greske(),q=norm(S.kq);if(!q)return `<div class="row">$
 const jeV=s=>/\bV\b/.test(s.ocekivano)&&/multimetar/i.test(s.alat)&&!/bez napona|isključi/i.test(s.sto+s.gdje);
 const jePlin=s=>/rashladn|curenj|manometr|tlak|plin/i.test(s.sto+s.alat+s.ne+s.da+(s.dio||''));
 /* općenita tehnika mjerenja; vrijednosti i redoslijed dolaze samo iz priručnika */
-function kako(s){const a=s.alat.toLowerCase(),t=(s.sto+' '+s.ocekivano).toLowerCase(),c=s.sto+' '+s.ocekivano+' '+s.gdje,L=[],m=/multimet|instrument/.test(a);
- if(/ispitivač izol|mjerač izol|megger|megaohm/.test(a)||(m&&/mω/.test(t)&&/kućiš|cijev|uzemlj|izolac/.test(t)))L.push('Isključi napajanje i odspoji sve žice s dijela koji ispituješ. Elektronika ne smije biti spojena, jer je ispitni napon može oštetiti.','Jednu pipalicu stavi na izvod, a drugu na čisti metal, npr. bakrenu cijev ili uzemljenje.','Očitaj kad se vrijednost smiri. Zatim isto ponovi na ostalim izvodima.');
- else if(m&&/kondenzator/.test(t)&&/napon/.test(t)&&/ispod|manj|niž|ispraz|nema napona/.test(t))L.push('Uređaj mora ostati isključen. Multimetar postavi na istosmjerni napon (V⎓) i najveće područje.','Pipalice prisloni na izvode kondenzatora. Drži ih samo za izolirani dio i ne dodiruj ništa drugo.','Ako napon nije pao, pričekaj i mjeri ponovno. Ne prazni kondenzator kratkim spajanjem izvoda.');
+function kako(s){const a=s.alat.toLowerCase(),t=(s.sto+' '+s.ocekivano).toLowerCase(),c=s.sto+' '+s.ocekivano+' '+s.gdje,L=[],m=/multimet|instrument/.test(a),iz=s.otvara&&!jeV(s)?'':'Isključi napajanje. ';
+ if(/ispitivač izol|mjerač izol|megger|megaohm/.test(a)||(m&&/mω/.test(t)&&/kućiš|cijev|uzemlj|izolac/.test(t)))L.push(iz+'Odspoji sve žice s dijela, ispitni napon može oštetiti elektroniku.','Jedna pipalica na izvod, druga na čisti metal (cijev, uzemljenje). Ponovi za svaki izvod.');
+ else if(m&&/kondenzator/.test(t)&&/napon/.test(t)&&/ispod|manj|niž|ispraz|nema napona/.test(t))L.push('Uređaj ostaje isključen. Multimetar na V⎓, najveće područje.','Pipalice na izvode kondenzatora, drži samo izolirani dio.','Ako napon nije pao, čekaj i ponovi. Ne spajaj izvode kratko.');
  else if(m&&!/Ω/.test(s.ocekivano)&&(/\bV\b/.test(s.ocekivano)||/napon/.test(t)&&!/bez napona|otpor|spojev|smetnj/.test(t))){const dc=/\bDC\b|istosmjern/i.test(c+s.alat),ac=/\bAC\b|izmjeničn|mrežn|napajanj/i.test(c);
-  L.push(`Multimetar postavi na ${dc&&!ac?'istosmjerni napon (V⎓)':ac&&!dc?'izmjenični napon (V~)':'vrstu napona koja piše uz traženu vrijednost (V~ izmjenični, V⎓ istosmjerni)'} i odaberi područje veće od tražene vrijednosti.`,'Dok je uređaj isključen, pipalice spoji na navedene točke i učvrsti ih da ne skliznu.','Uključi napajanje i pokreni uređaj ako korak to traži. Ne dodiruj pipalice ni dijelove.','Zapiši vrijednost, isključi napajanje pa tek tada makni pipalice.')}
- else if(m&&!/otpor|ω|namot|dioda/.test(t)&&/spoj|utikač|konektor|žic|kabel|ožičen/.test(t))L.push('Isključi napajanje. Svaki utikač pregledaj, izvuci i vrati do kraja.','Lagano povuci svaku žicu. Ne smije se pomaknuti iz stezaljke.','Za provjeru prekida postavi multimetar na Ω ili zvučni ispit, a pipalice na dva kraja iste žice. Ispravna žica pokazuje gotovo 0.');
- else if(m&&/otpor|ω|prekid|kratk|kontakt|osjetnik|namot|sklopk|tipk|osigurač|diod|motor|kompresor|zavojnic|relej|prigušnic|ispravn/.test(t)){L.push('Isključi napajanje i izvuci utikač dijela koji mjeriš. Tako ne mjeriš kroz pločicu.','Multimetar postavi na otpor (Ω) i spoji pipalice jednu na drugu. Treba pokazati gotovo 0.','Pipalice stavi na dva kontakta utikača. „OL” znači prekid, a gotovo 0 kratki spoj.');
-  if(/osjetnik|termistor|ntc/.test(t))L.push('Izmjeri i temperaturu na mjestu osjetnika, pa otpor usporedi s vrijednošću za tu temperaturu. Kad osjetnik zagriješ rukom, otpor se mora postupno mijenjati.');
-  else if(/namot|kompresor|\bu\b.*\bv\b/.test(t))L.push('Izmjeri sve parove izvoda i zapiši svaku vrijednost, da ih možeš usporediti.')}
- if(/kliješt/.test(a))L.push('Kliještima obuhvati samo jedan vodič. Ako obuhvatiš cijeli kabel, pokazat će gotovo 0.','Vrijednost očitaj dok kompresor radi i kad se smiri.');
- if(/manomet/.test(a))L.push('Upotrijebi manometre i crijeva predviđene za plin s natpisne pločice.','Spoji ih na servisni priključak vanjske jedinice i pričekaj da se tlak smiri.','Usporedi ga s vrijednošću iz priručnika. Pri spajanju i skidanju nosi rukavice i naočale.');
- if(/detektor|pjena/.test(a))L.push('Polako prijeđi preko svih spojeva cijevi, ventila i lemova. Sumnjivo mjesto potvrdi pjenom za curenje. Ne koristi plamen.');
- if(/termomet/.test(a)&&!m)L.push('Osjetnik termometra prisloni na mjesto mjerenja, zaštiti ga od strujanja zraka i pričekaj da se vrijednost smiri.');
- if(/ventil/.test(t)&&/imbus|otvoren/.test(a+t)&&!/4-/.test(t))L.push('Skini kapice sa servisnih ventila.','Imbus ključem svaki ventil otvaraj suprotno od kazaljke na satu do graničnika, bez sile.','Vrati i stegni kapice pa provjeri curenje na njima.');
- if(!L.length&&/zamijeni|zamjensk|ispravna pločica/.test(t+a))L.push('Usporedi oznaku novog dijela sa starim.','Prije odspajanja fotografiraj sve žice i utikače.','Isključi napajanje i pričekaj da kondenzatori budu bez napona. Potvrdi mjerenjem.','Nakon zamjene provjeri svaki utikač, uključi uređaj i pogledaj vraća li se greška.');
- if(!L.length&&/isključi.*uključi|ponovno (uključi|pokreni)/.test(t))L.push('Isključi osigurač uređaja, a ne samo daljinski.','Ponovno ga uključi, pokreni isti način rada i prati vraća li se ista greška.');
- if(!L.length&&!/odspoji|pokreni|uključi/.test(t)&&/spoj|utikač|konektor|kabel|žic|ožičen|stezaljk/.test(t))L.push('Isključi napajanje. Svaki utikač izvuci i vrati do kraja.','Lagano povuci svaku žicu. Ne smije se pomaknuti iz stezaljke.','Potraži potamnjele ili otopljene kontakte, zelene naslage i oštećenu izolaciju.','Usporedi redoslijed boja i oznaka na obje strane sa shemom.');
- if(!L.length&&/ventilator/.test(t)&&/okre|vrti|zavrt|slobod|zapin|blokir/.test(t)&&!/pokreni|radi li|uključi/.test(t))L.push('Isključi napajanje i pričekaj da se ventilator zaustavi.','Rukom ga polako zavrti. Mora ići lako, bez struganja i zapinjanja.','Provjeri lopatice, osovinu i utikač motora.');
- if(!L.length&&/filt|prljav|čist|začep|protok zraka|prepre/.test(t))L.push('Isključi uređaj prije skidanja filtra ili čišćenja.','Pogledaj ulaz i izlaz zraka te lamele izmjenjivača uz svjetiljku.','Lamele čisti nježno i u njihovu smjeru da se ne saviju.');
+  L.push(`Multimetar na ${dc&&!ac?'V⎓':ac&&!dc?'V~':'V~ ili V⎓, kako piše uz vrijednost'}, područje iznad tražene vrijednosti.`,'Pipalice spoji i učvrsti dok je isključeno.','Uključi, očitaj bez dodirivanja, isključi pa odspoji.')}
+ else if(m&&!/otpor|ω|namot|dioda/.test(t)&&/spoj|utikač|konektor|žic|kabel|ožičen/.test(t))L.push(iz+'Izvuci i vrati utikače, povuci svaku žicu.','Prekid: Ω ili zvučni ispit na dva kraja iste žice, ispravna pokazuje gotovo 0.');
+ else if(m&&/otpor|ω|prekid|kratk|kontakt|osjetnik|namot|sklopk|tipk|osigurač|diod|motor|kompresor|zavojnic|relej|prigušnic|ispravn/.test(t)){L.push(iz+'Izvuci utikač dijela koji mjeriš, multimetar na Ω.','Mjeri na kontaktima utikača. „OL” je prekid, gotovo 0 kratki spoj.');
+  if(/osjetnik|termistor|ntc/.test(t))L.push('Izmjeri i temperaturu osjetnika. Kad ga zagriješ rukom, otpor se mora postupno mijenjati.');
+  else if(/namot|kompresor|\bu\b.*\bv\b/.test(t))L.push('Izmjeri sve parove izvoda i usporedi.')}
+ if(/kliješt/.test(a))L.push('Kliještima obuhvati samo jedan vodič. Očitaj dok kompresor radi.');
+ if(/manomet/.test(a))L.push('Manometri za plin s natpisne pločice, na servisni priključak. Nosi rukavice i naočale.','Očitaj kad se tlak smiri.');
+ if(/detektor|pjena/.test(a))L.push('Prijeđi sve spojeve, ventile i lemove. Sumnjivo mjesto potvrdi pjenom, bez plamena.');
+ if(/termomet/.test(a)&&!m)L.push('Osjetnik termometra prisloni, zaštiti od strujanja zraka i pričekaj.');
+ if(/ventil/.test(t)&&/imbus|otvoren/.test(a+t)&&!/4-/.test(t))L.push('Skini kapice i imbusom otvori ventile do graničnika, suprotno od kazaljke na satu.','Vrati kapice i provjeri curenje.');
+ if(!L.length&&/zamijeni|zamjensk|ispravna pločica/.test(t+a))L.push('Usporedi oznake dijelova i fotografiraj ožičenje.',iz+'Mjerenjem potvrdi da su kondenzatori prazni.','Nakon zamjene provjeri utikače i vraća li se greška.');
+ if(!L.length&&/isključi.*uključi|ponovno (uključi|pokreni)/.test(t))L.push('Isključi osigurač, ne samo daljinski.','Uključi, pokreni isti način rada i prati vraća li se greška.');
+ if(!L.length&&!/odspoji|pokreni|uključi/.test(t)&&/spoj|utikač|konektor|kabel|žic|ožičen|stezaljk/.test(t))L.push(iz+'Izvuci i vrati utikače, povuci svaku žicu.','Traži potamnjele kontakte, naslage i oštećenu izolaciju. Usporedi žice sa shemom.');
+ if(!L.length&&/ventilator/.test(t)&&/okre|vrti|zavrt|slobod|zapin|blokir/.test(t)&&!/pokreni|radi li|uključi/.test(t))L.push(iz+'Pričekaj da stane i zavrti ga rukom, mora ići lako.','Provjeri lopatice, osovinu i utikač motora.');
+ if(!L.length&&/filt|prljav|čist|začep|protok zraka|prepre/.test(t))L.push('Isključi uređaj. Svjetiljkom pogledaj ulaz, izlaz i lamele.','Lamele čisti nježno, u njihovu smjeru.');
  return L}
+/* kratko upozorenje o kondenzatoru; brojevi samo iz priručnika, puni tekst je pod "O grešci" */
+function kond(t){t=t||'';const mi=!/ne navodi/.test(t)&&t.match(/(\d+) minut\S*(?: i (\d+) sekund)?/),l=t.match(/ispod (\d+) V/)||t.match(/niži od (\d+) V/),n=t.match(/(\d+) V DC ili manje/);
+ return `Kondenzator drži napon i kad je isključeno: ${mi?`čekaj ${mi[1]} min${mi[2]?' '+mi[2]+' s':''} i `:''}izmjeri ${l?`da je ispod ${l[1]} V`:n?`da je najviše ${n[1]} V`:'da ga nema'}.`}
+const puna=s=>{const g=jePlin(s)&&/R290|R32/.test(M().plin);return[s.otvara&&jeV(s)?'Kad se mjeri pod naponom, instrument spoji dok je uređaj isključen, tek tada uključi napajanje i ne dodiruj dijelove.':'',s.kondenzator?'Kondenzatori drže opasan napon i nakon isključenja. '+(D(s.dok).cekanje||'Priručnik ne navodi vrijeme čekanja. Izmjeri napon prije dodira.'):'',g?(/R290/.test(M().plin)?'R290 je vrlo zapaljiv. ':'R32 je zapaljiv. ')+'Prije radova na krugu makni izvore paljenja.':''].filter(Boolean)};
 function vodic(){const x=cilj(),K=vidljivi(x),i=S.i;
  const kraj=S.odg.length?`<details><summary>Odrađeno: ${S.odg.length}</summary><ul class="done">${S.odg.map(o=>`<li><b>${o.o}</b> ${esc(K[o.i]?.sto||'')}</li>`).join('')}</ul></details>`:'';
  if(S.kraj){const k=S.kraj;return box(k.o==='NE'?'bad':'ok',k.o==='NE'?'Nalaz: nije u redu':'Nalaz: u redu',esc(k.t)+(k.d?`<br><b>Vjerojatno: ${esc(k.d)}</b>`:''))
   +`<div class="act">${i<K.length?'<button data-a="dalje">Nastavi s ostalim koracima</button>':''}<button data-a="vrati">Natrag na korak</button></div>`+kraj}
  if(i>=K.length)return box('warn','! Svi koraci su prošli','Priručnik nema daljnjih koraka za ovu grešku.')+`<div class="act"><button data-a="ispocetka">Kreni ispočetka</button><button data-a="vrati">Natrag na korak</button></div>`+kraj;
- const s=K[i],vz=D(s.dok).cekanje,L=kako(s),da=!s.da||/^U redu\.?$/.test(s.da)?'U redu, prijeđi na sljedeći korak.':s.da,gori=jePlin(s)&&/R290|R32/.test(M().plin);
- const up=[s.otvara?'Prije otvaranja isključi osigurač i provjeri beznaponsko stanje.'+(jeV(s)?' Ova se vrijednost mjeri pod naponom: instrument spoji dok je uređaj isključen, tek tada uključi napajanje i ne dodiruj dijelove.':''):'',s.kondenzator?'Kondenzatori drže opasan napon i nakon isključenja. '+(vz||'Priručnik ne navodi vrijeme čekanja. Izmjeri napon prije dodira.'):'',gori?(/R290/.test(M().plin)?'R290 je vrlo zapaljiv. ':'R32 je zapaljiv. ')+'Prije radova na krugu makni izvore paljenja.':''].filter(Boolean);
- const kr=[s.otvara?'Prvo isključi osigurač':'',s.otvara&&jeV(s)?'mjeri se pod naponom':'',s.kondenzator?'kondenzator drži napon':'',gori?'zapaljiv plin':''].filter(Boolean).join(', ');
- return `<div class="step${i?' dalje':''}"><div class="tok"><i style="width:${(i+1)/K.length*100}%"></i></div><p class="m kor"><span>Korak ${i+1}/${K.length} · ${esc(s.post)}</span>${S.odg.length?'<button class="l" data-a="vrati">‹ Prethodni</button>':''}</p>${kr?`<p class="kr">✕ ${kr[0].toUpperCase()+kr.slice(1)}</p>`:''}<p class="big">${esc(s.sto)}</p>
- <dl><dt>Gdje</dt><dd>${esc(s.gdje)}</dd><dt>Alat</dt><dd>${esc(s.alat)}</dd><dt>Traži</dt><dd class="v">${esc(s.ocekivano)}</dd></dl>
- ${s.pitanje?`<p><b>${esc(s.pitanje)}</b></p>`:''}
+ const s=K[i],L=kako(s),da=!s.da||/^U redu\.?$|^(U redu, )?prijeđi na sljedeći korak\.?$/i.test(s.da)?'':s.da,ne=!s.ne||/^prijeđi na sljedeći korak\.?$/i.test(s.ne)?'':s.ne,gori=jePlin(s)&&/R290|R32/.test(M().plin);
+ const kr=[s.otvara?'Isključi osigurač i provjeri da nema napona.'+(jeV(s)?' Uključi tek kad su pipalice spojene.':''):'',s.kondenzator?kond(D(s.dok).cekanje):'',gori?(/R290/.test(M().plin)?'R290 je vrlo zapaljiv':'R32 je zapaljiv')+', bez plamena i iskri.':''].filter(Boolean).join(' ');
+ const mj=/multimetar|termomet|manomet|kliješ/i.test(s.alat),nt=/osjetnik|termistor|NTC/i.test(s.sto)&&/multimet/i.test(s.alat)&&DB.ntc.some(n=>n.skup===M().skup);
+ return `<div class="step${i?' dalje':''}"><p class="m kor"><span>${i+1}/${K.length} · ${esc(s.post)}</span>${S.odg.length?'<button class="l" data-a="vrati">‹ Prethodni</button>':''}</p><p class="big">${esc(s.sto)}</p>
+ <p class="gd">${esc(s.gdje)}${/^(vizualni pregled|nije potreban|bez alata)\.?$/i.test(s.alat)?'':' · '+esc(s.alat)}</p><p class="tr">Traži: <b>${esc(s.ocekivano)}</b></p>
+ ${kr?`<p class="kr">✕ ${kr}</p>`:''}${s.pitanje?`<p><b>${esc(s.pitanje)}</b></p>`:''}
  <div class="tri" role="group" aria-label="${esc(s.pitanje||'Je li nalaz takav?')}"><button class="y" data-a="odg" data-v="DA">DA</button><button class="n" data-a="odg" data-v="NE">NE</button><button data-a="odg" data-v="NE ZNAM">NE ZNAM</button></div>
- <p class="ish"><b>Ako DA:</b> ${esc(da)}<br><b>Ako NE:</b> ${esc(s.ne||'Prijeđi na sljedeći korak.')}</p>
- ${/multimetar|termomet|manomet|kliješ/i.test(s.alat)?`<label class="mje">Izmjereno<input id="mj" autocomplete="off" placeholder="npr. 9,8 kΩ" value="${esc(S.mj||'')}"></label>`:''}
- ${up.length?`<div class="box bad mala"><b>✕ Opasnost</b>${up.map(u=>`<span>${esc(u)}</span>`).join('')}</div>`:''}
- ${L.length?`<details class="kako" data-otv="kako"${S.otv.kako===0?'':' open'}><summary>Kako to napraviti</summary><ol>${L.map(x=>`<li>${x}</li>`).join('')}</ol><p class="src">Općenita uputa za rad s alatom, nije iz priručnika.</p></details>`:''}
- ${/osjetnik|termistor|NTC/i.test(s.sto)&&/multimet/i.test(s.alat)&&DB.ntc.some(n=>n.skup===M().skup)?'<button class="l" data-a="ntc">Otvori tablicu otpora ›</button>':''}
- <p class="src">${vezaI(s.dok,s.str)}</p></div>${kraj}`}
+ ${da||ne?`<p class="ish">${da?`<b>DA:</b> ${esc(da)}`:''}${da&&ne?'<br>':''}${ne?`<b>NE:</b> ${esc(ne)}`:''}</p>`:''}
+ ${L.length?`<div class="kako"><b>Kako</b> <span class="m">(opća uputa, nije iz priručnika)</span><ol>${L.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}
+ ${mj?`<div class="mje"><input id="mj" aria-label="Izmjerena vrijednost" autocomplete="off" placeholder="Izmjereno, npr. 9,8 kΩ" value="${esc(S.mj||'')}">${nt?'<button data-a="ntc">NTC tablica</button>':''}</div>`:''}
+ <p class="src"><a href="${esc(pdf(s.dok,s.str))}" target="_blank" rel="noopener">${/\d/.test(s.str)?'Str. '+esc(s.str)+', ':''}${esc(D(s.dok).naziv)}</a></p></div>${kraj}`}
 const kljuc=()=>S.mi+'|'+(S.gid||'s'+S.sim)+'|'+S.oznaka;
 function zapis(){const x=cilj();return{k:kljuc(),sirok:S.sirok,vk:S.vk,mi:S.mi,oznaka:S.oznaka,upoz:S.upoz,gid:S.gid,sim:S.sim,model:S.sirok?S.marka+', upute za '+M().serija:nazivM(),kod:S.gid?x.kod:'Simptom',znac:S.gid?x.znacenje:x.naslov}}
 function otvoriG(){const z=zapis();S.i=0;S.odg=[];S.kraj=null;S.mj='';const p=cit('pov',[]).filter(a=>a.k!==z.k);pis('pov',[z,...p].slice(0,20));
