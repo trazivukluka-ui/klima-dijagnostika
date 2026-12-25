@@ -1,4 +1,4 @@
-KLIMA1 8 MEUCIF1Tz79Op3LwqETRf09lf/a6WHmBBWhvfrhpUU2sVAgZAiEA5SKKtrHm0mMoVmVZePnJ5n5t3BQWBYczUMy/8PbOreI=
+KLIMA1 9 MEUCIQCzurPbl5WE4RnZbbfGCSeXjDyWW5yWz01TjsJqGbwHCAIgEDJZojAG0q5VE/WcEdNc0A6cICN+vGjFinOvMT5wnl8=
 <!DOCTYPE html>
 <html lang="hr"><head><meta charset="utf-8">
 <title>Dijagnostika klima uređaja</title>
@@ -102,6 +102,16 @@ nav a[aria-current]{color:var(--act)}nav a[aria-current] svg{background:var(--ac
 .ish{font-size:15px;margin:10px 0 4px}.svi li{margin:0 0 10px}
 .stani{font-size:15px;border-left:4px solid var(--bad);padding:4px 0 4px 11px;margin:12px 0}.stani b{color:var(--bad)}
 .izv summary{font-size:15px;font-weight:600}
+
+.hero.uz{padding:4px 0 8px}.uz .w{display:flex;gap:10px;align-items:center}.uz button{flex:none;width:40px;min-height:48px;padding:0;border:0;background:none;color:#fff;font-size:30px;line-height:1;text-align:center;margin-left:-10px}
+.uz .kod{flex:none;max-width:38%;margin:0;padding:6px 9px;font-size:18px;line-height:1.1;border-radius:9px}.uz small{font-size:13px;line-height:1.2;display:block}.hero.uz .big{font-size:15.5px;line-height:1.2;margin:1px 0 0}
+.uz+.w .cip{margin:7px 0}.uz+.w .cip b{padding:1px 9px;font-size:13px}
+.ser{display:block;margin:6px 0}.ser .sel select{height:48px;padding-top:18px;font-size:15px;background:var(--soft)}.ser .sel span{top:4px;font-size:12.5px}.ser .sel::after{top:16px}.ser .l{min-height:44px;font-size:14px;color:var(--warn)}
+#vod .step{padding:9px 11px}.kor{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;font-size:13.5px}.kor .l{min-height:44px;margin:-9px 0;padding:0 0 0 12px;font-size:14px;flex:none}
+#vod .step>.big{font-size:17px;line-height:1.25;margin:3px 0 6px}#vod dl{margin:6px 0;padding:6px 10px;gap:2px 8px;font-size:15px;line-height:1.35}
+.kr{color:var(--bad);font-weight:700;font-size:14px;line-height:1.3;margin:3px 0 0}
+.w:has(.step.dalje)>.ser,.w:has(.step.dalje)>.cip{display:none}.w:has(.step.dalje) #vod{margin-top:10px}
+.tri{position:sticky;top:48px;bottom:calc(60px + env(safe-area-inset-bottom));z-index:3;background:var(--bg);margin:2px -5px 0;padding:6px 5px}.tri button{min-height:56px}
 </style></head><body>
 <header><div class="w"><b>Klima dijagnostika</b><button id="tema" aria-label="Promijeni svijetlu ili tamnu temu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></div></header>
 <main id="app"></main>
@@ -182,7 +192,7 @@ const vidljivi=x=>postupci(x);
 const pdf=(d,s)=>{const x=D(d),n=x.pdfmap?x.pdfmap[s]:(+s?+s+(x.pomak||0):0);return x.url+(n?'#page='+n:'')};
 const izvor=(d,s)=>`${esc(D(d).naziv)} (${esc(D(d).oznaka)})${/\d/.test(s)?', str. '+esc(s):', web-stranica'}`;
 const vezaI=(d,s)=>`<a href="${esc(pdf(d,s))}" target="_blank" rel="noopener">${izvor(d,s)}</a>`;
-const RAD={da:['ok','✓ DA, smije raditi'],ne:['bad','✕ NE, ne koristi uređaj'],nije:['warn','? Smije li raditi: nije navedeno u priručniku']};
+const RAD={da:['ok','✓ DA, smije raditi'],ne:['bad','✕ NE, ne koristi uređaj'],nije:['warn','? Smije li raditi: nije navedeno']};
 const VR={'kvar':['bad','✕ Kvar'],'zaštita':['warn','! Zaštita uređaja'],'normalno stanje':['ok','✓ Normalno stanje']};
 const STAT={model:'Potvrđeno za točan model',serija:'Potvrđeno za seriju',nije:'Nije potvrđeno za tvoj model',sirok:'Model nije odabran. Izvor je priručnik za prikazanu seriju.'};
 const box=(k,n,t)=>`<div class="box ${k}"><b>${n}</b>${t?`<span>${t}</span>`:''}</div>`;
@@ -212,18 +222,18 @@ znacenja(){const v=inac(S.marka,S.vk);if(!v.length)return V.trazi();
 rezultat(){const x=cilj(),m=M();if(!x||!m)return V.trazi();const g=S.gid?x:null,sve=postupci(x);
  const st=S.sirok?'sirok':S.upoz?'nije':g?g.status:m.status,opasno=!g&&x.simptom==='osigurac';
  const nt=DB.ntc.filter(n=>n.skup===m.skup),fav=cit('fav',[]).some(f=>f.k===kljuc());
- const vrh=`${natrag('greska','Druga greška')}<p class="m">${esc(nazivM())}</p>`;let h='';
+ const vrh=(k,t)=>`<div class="hero uz"><div class="w"><button class="np" data-a="idi" data-v="greska" aria-label="Druga greška">‹</button>${k?`<b class="kod">${esc(k)}</b>`:''}<div><small>${esc(nazivM())}</small><p class="big">${esc(t)}</p></div></div></div><div class="w">`;let h='',opis='';
  if(g){const v=VR[g.vrsta]||VR.kvar,r=RAD[g.rad]||RAD.nije;
-  h+=glava(`${vrh}<div class="kod ${g.kod.length>7?'d':''}">${esc(g.kod)}</div>${g.alt.length?`<p class="m">Isto što i: ${esc(g.alt.slice(0,5).join(', '))}</p>`:''}<p class="big">${esc(g.znacenje)}</p>`)
-  +`<div class="cip"><b class="${v[0]}">${v[1]}</b><b class="${r[0]}">${r[1]}</b></div>${S.sirok?serije(g):upoz()}<p>${esc(g.objasnjenje)} ${esc(g.radOpis)} <span class="m">(${esc(g.en)})</span></p>`;
-  if(g.uvjet)h+=`<p><b>Kada se javlja:</b> ${esc(g.uvjet)}</p>`}
- else h+=glava(vrh+`<h1>${esc(x.naslov)}</h1>`)+`${S.sirok?serije(x):upoz()}${x.napomena?`<p>${esc(x.napomena)}</p>`:''}${opasno?STOP:`<div class="cip"><b class="warn">${RAD.nije[1]}</b></div>`}`;
+  h+=vrh(g.kod,g.znacenje)+`<div class="cip"><b class="${v[0]}">${v[1]}</b><b class="${r[0]}">${r[1]}</b></div>${S.sirok?serije(g):upoz()}`;
+  opis=`<p>${esc(g.objasnjenje)} ${esc(g.radOpis)} <span class="m">(${esc(g.en)})</span></p>${g.uvjet?`<p><b>Kada se javlja:</b> ${esc(g.uvjet)}</p>`:''}${g.alt.length?`<p class="m">Isto što i: ${esc(g.alt.slice(0,5).join(', '))}</p>`:''}`}
+ else{h+=vrh('',x.naslov)+`${S.sirok?serije(x):upoz()}${opasno?STOP:`<div class="cip"><b class="warn">${RAD.nije[1]}</b></div>`}`;opis=x.napomena?`<p>${esc(x.napomena)}</p>`:''}
  const nv=g&&g.vrsta==='normalno stanje'&&!sve.length;
+ if(nv)h+=opis;
  if(!nv){
  if(sve.length){const al=jed(sve.flatMap(s=>s.alat.split(/, | ili /)).map(a=>a.trim()).filter(a=>a&&!/^(nije |bez napona|vizualni|sluh|ruka)/i.test(a)).map(a=>a[0].toUpperCase()+a.slice(1)));
-  h+=`<h2>Provjeri ovim redom</h2>${al.length?`<p class="m"><b>Pripremi:</b> ${esc(al.join(', '))}</p>`:''}<div id="vod">${vodic()}</div>
+  h+=`<div id="vod">${vodic()}</div>${opis}${al.length?`<p class="m"><b>Pripremi alat:</b> ${esc(al.join(', '))}</p>`:''}
   <details><summary>Svi koraci odjednom (${sve.length})</summary><ol class="svi">${sve.map(s=>`<li><b>${esc(s.sto)}</b><br><span class="m">${esc(s.gdje)} · ${esc(s.alat)}</span><br>Traži: ${esc(s.ocekivano)}<br>Ako nije tako: ${esc(s.ne||'prijeđi na sljedeći korak.')}</li>`).join('')}</ol></details>`}
- else h+=box('warn','! '+NIJE,'Priručnik navodi značenje, ali ne i postupak provjere.');
+ else h+=opis+box('warn','! '+NIJE,'Priručnik navodi značenje, ali ne i postupak provjere.');
  const dj=g?g.dijelovi:jed(sve.map(s=>s.dio).filter(Boolean));
  h+=`<details${sve.length?'':' open'}><summary>Mogući uzroci i dijelovi</summary>${g&&g.uzroci.length?`<p><b>Uzroci, redom iz priručnika</b></p><ol>${g.uzroci.map(u=>`<li>${esc(u)}</li>`).join('')}</ol>`:''}${dj.length?`<p><b>Dijelovi koji se provjeravaju ili mijenjaju</b></p><ul>${dj.map(u=>`<li>${esc(u)}</li>`).join('')}</ul>`:g&&g.uzroci.length?'':`<p>${NIJE}.</p>`}${g?`<p><b>Brisanje greške:</b> ${esc(g.reset||NIJE)}</p>`:''}</details>`}
  if(nt.length)h+=`<details id="ntc"><summary>Otpor osjetnika po temperaturi (NTC)</summary>${nt.map(n=>`<h3>${esc(n.naziv)}</h3><p class="m">${esc(n.za)}</p><table><thead><tr><th>Temperatura</th><th>Otpor</th></tr></thead><tbody>${n.redovi.map(r=>`<tr><td>${r[0]} °C</td><td>${String(r[1]).replace('.',',')} kΩ</td></tr>`).join('')}</tbody></table><p class="src">${vezaI(n.izvor.dok,n.izvor.str)}</p>`).join('')}</details>`;
@@ -242,7 +252,7 @@ pokrivenost(){const by={};DB.modeli.forEach(m=>(by[m.marka]??=[]).push(m));
  <h2>Što nedostaje</h2>${DB.neobradeno.filter(n=>n.treba).map(n=>`<h3>${esc(n.marka)}</h3><p>${esc(n.razlog)}</p><p><b>Treba mi PDF:</b> ${esc(n.treba)}</p><p class="m">${esc(n.oznake.join(', '))}</p>`).join('')}<h3>Marke koje još nisu obrađene</h3><p>${esc(DB.neobradeno.filter(n=>!n.treba).map(n=>n.marka).join(', '))}</p></div>`}};
 function serije(x){const g=!!x.kod,a=g?inac(S.marka,S.vk):DB.simptomi.filter(s=>s.marka===S.marka&&s.simptom===x.simptom),z=g?a.filter(y=>zn(y)===zn(x)):a,id=y=>g?y.id:String(DB.simptomi.indexOf(y));
  const u=jed(z.map(y=>y.skup)).length,o=g&&z.length<a.length;
- return `<div class="box warn ser"><span>${o?'Isti kod u nekim serijama znači nešto drugo.':u>1&&g?`Kod ima isto značenje u ${u} obrađene skupine modela.`.replace(/(\d+) obrađene skupine/,(m,n)=>n+(n<5?' obrađene skupine':' obrađenih skupina')):'Model nije odabran.'} Koraci i vrijednosti niže su iz priručnika za ovu seriju:</span>${z.length>1?sel('ser','Serija',z.map(y=>[id(y),imeS(y.skup)+(z.filter(q=>q.skup===y.skup).length>1&&y.uvjet?' · '+kratko(y.uvjet):'')]),id(x)):`<b>${esc(imeS(x.skup))}</b>`}${o?'<button class="l" data-a="druga">Pogledaj druga značenja ›</button>':''}</div>`}
+ return `<div class="ser">${z.length>1?sel('ser',u>1&&g&&!o?`Upute za seriju (isti kod u još ${u-1})`:'! Upute za seriju, model nije odabran',z.map(y=>[id(y),imeS(y.skup)+(z.filter(q=>q.skup===y.skup).length>1&&y.uvjet?' · '+kratko(y.uvjet):'')]),id(x)):`<p class="m">! Model nije odabran. Upute su za: <b>${esc(imeS(x.skup))}</b></p>`}${o?'<button class="l" data-a="druga">! U nekim serijama znači nešto drugo ›</button>':''}</div>`}
 function izvorBlok(x,st){const d=x.izvor.dok,ko=new Set(postupci(x).map(s=>s.dok+'|'+s.str));ko.delete(d+'|'+x.izvor.str);
  return `<details class="izv"><summary>Izvor: ${esc(D(d).naziv)}${/\d/.test(x.izvor.str)?', str. '+esc(x.izvor.str):''}</summary><p><b>${STAT[st]}</b></p><p>${vezaI(d,x.izvor.str)}</p>${ko.size?`<p class="src">Postupci: ${[...ko].map(k=>k.split('|')).map(([a,s])=>a===d?`<a href="${esc(pdf(a,s))}" target="_blank" rel="noopener">${/\d/.test(s)?'str. '+esc(s):'web-stranica'}</a>`:vezaI(a,s)).join(', ')}</p>`:''}${D(d).napomena?`<p class="src">${esc(D(d).napomena)}</p>`:''}<p class="src">Poveznica otvara cijeli dokument i treba internet.</p></details>`}
 function rezultati(t=S.q.trim()){if(!t)return '';
@@ -298,22 +308,24 @@ function kako(s){const a=s.alat.toLowerCase(),t=(s.sto+' '+s.ocekivano).toLowerC
  if(!L.length&&/ventilator/.test(t)&&/okre|vrti|zavrt|slobod|zapin|blokir/.test(t)&&!/pokreni|radi li|uključi/.test(t))L.push('Isključi napajanje i pričekaj da se ventilator zaustavi.','Rukom ga polako zavrti. Mora ići lako, bez struganja i zapinjanja.','Provjeri lopatice, osovinu i utikač motora.');
  if(!L.length&&/filt|prljav|čist|začep|protok zraka|prepre/.test(t))L.push('Isključi uređaj prije skidanja filtra ili čišćenja.','Pogledaj ulaz i izlaz zraka te lamele izmjenjivača uz svjetiljku.','Lamele čisti nježno i u njihovu smjeru da se ne saviju.');
  return L}
-function vodic(){const x=cilj(),K=vidljivi(x),i=S.i;let h='';
- if(S.odg.length)h+=`<details><summary>Odrađeno: ${S.odg.length}</summary><ul class="done">${S.odg.map(o=>`<li><b>${o.o}</b> ${esc(K[o.i]?.sto||'')}</li>`).join('')}</ul></details>`;
- if(S.kraj){const k=S.kraj;h+=box(k.o==='NE'?'bad':'ok',k.o==='NE'?'Nalaz: nije u redu':'Nalaz: u redu',esc(k.t)+(k.d?`<br><b>Vjerojatno: ${esc(k.d)}</b>`:''));
-  return h+`<div class="act">${i<K.length?'<button data-a="dalje">Nastavi s ostalim koracima</button>':''}<button data-a="vrati">Natrag na korak</button></div>`}
- if(i>=K.length)return h+box('warn','! Svi koraci su prošli','Priručnik nema daljnjih koraka za ovu grešku.')+`<div class="act"><button data-a="ispocetka">Kreni ispočetka</button><button data-a="vrati">Natrag na korak</button></div>`;
- const s=K[i],vz=D(s.dok).cekanje,L=kako(s),da=!s.da||/^U redu\.?$/.test(s.da)?'U redu, prijeđi na sljedeći korak.':s.da;
- const up=[s.otvara?'Prije otvaranja isključi osigurač i provjeri beznaponsko stanje.'+(jeV(s)?' Ova se vrijednost mjeri pod naponom: instrument spoji dok je uređaj isključen, tek tada uključi napajanje i ne dodiruj dijelove.':''):'',s.kondenzator?'Kondenzatori drže opasan napon i nakon isključenja. '+(vz||'Priručnik ne navodi vrijeme čekanja. Izmjeri napon prije dodira.'):'',jePlin(s)&&/R290|R32/.test(M().plin)?(/R290/.test(M().plin)?'R290 je vrlo zapaljiv. ':'R32 je zapaljiv. ')+'Prije radova na krugu makni izvore paljenja.':''].filter(Boolean);
- h+=`<div class="step"><div class="tok"><i style="width:${(i+1)/K.length*100}%"></i></div><p class="m">Korak ${i+1} od ${K.length} · ${esc(s.post)}</p><p class="big">${esc(s.sto)}</p>
+function vodic(){const x=cilj(),K=vidljivi(x),i=S.i;
+ const kraj=S.odg.length?`<details><summary>Odrađeno: ${S.odg.length}</summary><ul class="done">${S.odg.map(o=>`<li><b>${o.o}</b> ${esc(K[o.i]?.sto||'')}</li>`).join('')}</ul></details>`:'';
+ if(S.kraj){const k=S.kraj;return box(k.o==='NE'?'bad':'ok',k.o==='NE'?'Nalaz: nije u redu':'Nalaz: u redu',esc(k.t)+(k.d?`<br><b>Vjerojatno: ${esc(k.d)}</b>`:''))
+  +`<div class="act">${i<K.length?'<button data-a="dalje">Nastavi s ostalim koracima</button>':''}<button data-a="vrati">Natrag na korak</button></div>`+kraj}
+ if(i>=K.length)return box('warn','! Svi koraci su prošli','Priručnik nema daljnjih koraka za ovu grešku.')+`<div class="act"><button data-a="ispocetka">Kreni ispočetka</button><button data-a="vrati">Natrag na korak</button></div>`+kraj;
+ const s=K[i],vz=D(s.dok).cekanje,L=kako(s),da=!s.da||/^U redu\.?$/.test(s.da)?'U redu, prijeđi na sljedeći korak.':s.da,gori=jePlin(s)&&/R290|R32/.test(M().plin);
+ const up=[s.otvara?'Prije otvaranja isključi osigurač i provjeri beznaponsko stanje.'+(jeV(s)?' Ova se vrijednost mjeri pod naponom: instrument spoji dok je uređaj isključen, tek tada uključi napajanje i ne dodiruj dijelove.':''):'',s.kondenzator?'Kondenzatori drže opasan napon i nakon isključenja. '+(vz||'Priručnik ne navodi vrijeme čekanja. Izmjeri napon prije dodira.'):'',gori?(/R290/.test(M().plin)?'R290 je vrlo zapaljiv. ':'R32 je zapaljiv. ')+'Prije radova na krugu makni izvore paljenja.':''].filter(Boolean);
+ const kr=[s.otvara?'Prvo isključi osigurač':'',s.otvara&&jeV(s)?'mjeri se pod naponom':'',s.kondenzator?'kondenzator drži napon':'',gori?'zapaljiv plin':''].filter(Boolean).join(', ');
+ return `<div class="step${i?' dalje':''}"><div class="tok"><i style="width:${(i+1)/K.length*100}%"></i></div><p class="m kor"><span>Korak ${i+1}/${K.length} · ${esc(s.post)}</span>${S.odg.length?'<button class="l" data-a="vrati">‹ Prethodni</button>':''}</p>${kr?`<p class="kr">✕ ${kr[0].toUpperCase()+kr.slice(1)}</p>`:''}<p class="big">${esc(s.sto)}</p>
  <dl><dt>Gdje</dt><dd>${esc(s.gdje)}</dd><dt>Alat</dt><dd>${esc(s.alat)}</dd><dt>Traži</dt><dd class="v">${esc(s.ocekivano)}</dd></dl>
+ ${s.pitanje?`<p><b>${esc(s.pitanje)}</b></p>`:''}
+ <div class="tri" role="group" aria-label="${esc(s.pitanje||'Je li nalaz takav?')}"><button class="y" data-a="odg" data-v="DA">DA</button><button class="n" data-a="odg" data-v="NE">NE</button><button data-a="odg" data-v="NE ZNAM">NE ZNAM</button></div>
+ <p class="ish"><b>Ako DA:</b> ${esc(da)}<br><b>Ako NE:</b> ${esc(s.ne||'Prijeđi na sljedeći korak.')}</p>
+ ${/multimetar|termomet|manomet|kliješ/i.test(s.alat)?`<label class="mje">Izmjereno<input id="mj" autocomplete="off" placeholder="npr. 9,8 kΩ" value="${esc(S.mj||'')}"></label>`:''}
  ${up.length?`<div class="box bad mala"><b>✕ Opasnost</b>${up.map(u=>`<span>${esc(u)}</span>`).join('')}</div>`:''}
  ${L.length?`<details class="kako" data-otv="kako"${S.otv.kako===0?'':' open'}><summary>Kako to napraviti</summary><ol>${L.map(x=>`<li>${x}</li>`).join('')}</ol><p class="src">Općenita uputa za rad s alatom, nije iz priručnika.</p></details>`:''}
  ${/osjetnik|termistor|NTC/i.test(s.sto)&&/multimet/i.test(s.alat)&&DB.ntc.some(n=>n.skup===M().skup)?'<button class="l" data-a="ntc">Otvori tablicu otpora ›</button>':''}
- ${/multimetar|termomet|manomet|kliješ/i.test(s.alat)?`<label class="mje">Izmjereno<input id="mj" autocomplete="off" placeholder="npr. 9,8 kΩ" value="${esc(S.mj||'')}"></label>`:''}
- <p><b>${esc(s.pitanje||'Je li nalaz ovakav: '+s.ocekivano.replace(/\.$/,'')+'?')}</b></p><div class="tri"><button class="y" data-a="odg" data-v="DA">DA</button><button class="n" data-a="odg" data-v="NE">NE</button><button data-a="odg" data-v="NE ZNAM">NE ZNAM</button></div>
- <p class="ish"><b>Ako DA:</b> ${esc(da)}<br><b>Ako NE:</b> ${esc(s.ne||'Prijeđi na sljedeći korak.')}</p>
- <p class="src">${vezaI(s.dok,s.str)}</p></div>${S.odg.length?'<button class="l" data-a="vrati">‹ Prethodni korak</button>':''}`;return h}
+ <p class="src">${vezaI(s.dok,s.str)}</p></div>${kraj}`}
 const kljuc=()=>S.mi+'|'+(S.gid||'s'+S.sim)+'|'+S.oznaka;
 function zapis(){const x=cilj();return{k:kljuc(),sirok:S.sirok,vk:S.vk,mi:S.mi,oznaka:S.oznaka,upoz:S.upoz,gid:S.gid,sim:S.sim,model:S.sirok?S.marka+', upute za '+M().serija:nazivM(),kod:S.gid?x.kod:'Simptom',znac:S.gid?x.znacenje:x.naslov}}
 function otvoriG(){const z=zapis();S.i=0;S.odg=[];S.kraj=null;S.mj='';const p=cit('pov',[]).filter(a=>a.k!==z.k);pis('pov',[z,...p].slice(0,20));
@@ -327,7 +339,7 @@ function crtaj(vrh){app.innerHTML=V[pogled]();
  document.querySelectorAll('nav a').forEach(a=>{const v=a.hash.slice(1);v===(['greska','rezultat','pomoc','znacenja'].includes(pogled)?'trazi':pogled)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(vrh)scrollTo(0,0)}
 function idi(v){if(v===pogled&&location.hash==='#'+v)return crtaj(1);if(location.hash==='#'+v){pogled=v;crtaj(1)}else location.hash=v}
 function izHasha(){let v=location.hash.slice(1);if(!GL.includes(v))v='trazi';if(v==='greska'&&!M()&&!S.sirok)v='trazi';if(v==='znacenja'&&!S.vk)v='trazi';if(v==='rezultat'&&!cilj())v=M()||S.sirok?'greska':'trazi';pogled=v;crtaj(1)}
-const vod=()=>{$('vod').innerHTML=vodic();$('vod').scrollIntoView({block:'start'})};
+const vod=()=>{$('vod').innerHTML=vodic();scrollTo(0,0)};
 const A={
 idi:v=>idi(v),
 prikazi:()=>{const d=S.d,m=DB.modeli.find(x=>x.id===d.mi);if(!m){if(!d.marka)return;siroko(d.marka);return d.g?naGresku(d.g):idi('greska')}Object.assign(S,{sirok:0,mi:d.mi,oznaka:d.o==='?'?'':d.o,gid:null,sim:null,kq:'',lam:{},nac:'',nacin:'kod',upoz:d.o==='?'?`Tvoj model nije u priručniku. Podaci su za seriju ${m.serija} i kod tebe kod može značiti nešto drugo.`:''});d.g?naGresku(d.g):idi('greska')},
